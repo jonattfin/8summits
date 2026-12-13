@@ -1,0 +1,188 @@
+export type Journey = {
+  number: string;
+  slug: string;
+  name: string;
+  place: string;
+  days: string;
+  date: string;
+  level: string;
+  type: "TREK" | "BIKE";
+  image: string;
+  distance: string;
+  ascent: string;
+  description: string;
+  highlights: string[];
+  equipment: string[];
+  gallery: string[];
+};
+
+export const journeys: Journey[] = [
+  {
+    number: "01",
+    slug: "bucegi-traverse",
+    name: "The Bucegi Traverse",
+    place: "Bucegi Mountains",
+    days: "3 days",
+    date: "18–20 JUN",
+    level: "Moderate",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    distance: "42 km",
+    ascent: "+1,840 m",
+    description: "A three-day traverse along limestone ridges, forest paths and open plateaus beneath Bucegi’s dramatic summits.",
+    highlights: ["Babele and Sphinx", "Caraiman ridge", "Mountain refuge nights", "Forest descent"],
+    equipment: ["Waterproof jacket", "Hiking boots", "30–40 L backpack", "Warm mid-layer", "Headlamp", "Two litres of water"],
+    gallery: [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "02",
+    slug: "fagaras-ridge",
+    name: "Făgăraș Ridge",
+    place: "Southern Carpathians",
+    days: "5 days",
+    date: "02–06 JUL",
+    level: "Challenging",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
+    distance: "68 km",
+    ascent: "+4,200 m",
+    description: "Five sustained days across Romania’s highest ridge, linking glacial valleys and exposed alpine summits.",
+    highlights: ["Moldoveanu summit", "Glacial lakes", "High ridge traverse", "Refuge-to-refuge walking"],
+    equipment: ["Alpine hiking boots", "Waterproof shell", "Insulated layer", "40–50 L pack", "Trekking poles", "Sun protection"],
+    gallery: [
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "03",
+    slug: "apuseni-flow",
+    name: "Apuseni Flow",
+    place: "Apuseni Mountains",
+    days: "2 days",
+    date: "11–12 JUL",
+    level: "Intermediate",
+    type: "BIKE",
+    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+    distance: "96 km",
+    ascent: "+2,260 m",
+    description: "A flowing mountain-bike journey over forest roads, pastoral plateaus and long descents through the Apuseni.",
+    highlights: ["Remote limestone villages", "Forest singletrack", "Mountain pasture camp", "Scenic ridge descent"],
+    equipment: ["Trail bike", "Cycling helmet", "Gloves", "Repair kit", "Hydration pack", "Rain shell"],
+    gallery: [
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "04",
+    slug: "retezat-crossing",
+    name: "Retezat Crossing",
+    place: "Retezat Mountains",
+    days: "4 days",
+    date: "24–27 JUL",
+    level: "Challenging",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1600&q=88",
+    distance: "54 km",
+    ascent: "+3,100 m",
+    description: "Four demanding days beneath sharp limestone peaks, connecting alpine lakes and wild valleys in Retezat.",
+    highlights: ["Bucura Lake", "Peleaga summit", "Alpine tarns", "Remote high plateau"],
+    equipment: ["Hiking boots", "Waterproof clothing", "Warm layers", "40 L pack", "Trekking poles", "First-aid essentials"],
+    gallery: [
+      "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "05",
+    slug: "rodna-wildlands",
+    name: "Rodna Wildlands",
+    place: "Rodna Mountains",
+    days: "4 days",
+    date: "08–11 AUG",
+    level: "Moderate",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    distance: "48 km",
+    ascent: "+2,420 m",
+    description: "A quieter northern journey through rolling ridges, glacial valleys and protected landscapes in Rodna.",
+    highlights: ["Pietrosul Rodnei", "Lala Lakes", "Rebrișoara valley", "Northern Romania wildlife"],
+    equipment: ["Hiking boots", "Rain jacket", "Warm fleece", "35 L pack", "Trekking poles", "Reusable water bottle"],
+    gallery: [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "06",
+    slug: "maramures-trails",
+    name: "Maramureș Trails",
+    place: "Maramureș",
+    days: "3 days",
+    date: "15–17 AUG",
+    level: "Intermediate",
+    type: "BIKE",
+    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+    distance: "82 km",
+    ascent: "+1,980 m",
+    description: "Ride traditional paths and broad forest tracks through a region shaped by old villages and pastoral hills.",
+    highlights: ["Traditional villages", "Long forest roads", "Local guesthouses", "Pastoral ridge views"],
+    equipment: ["Mountain bike", "Helmet", "Cycling gloves", "Repair kit", "Hydration pack", "Light rain jacket"],
+    gallery: [
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "07",
+    slug: "ceahlau-ascent",
+    name: "Ceahlău Ascent",
+    place: "Ceahlău Massif",
+    days: "2 days",
+    date: "29–30 AUG",
+    level: "Moderate",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
+    distance: "26 km",
+    ascent: "+1,360 m",
+    description: "A compact ascent to the distinctive Toaca summit with broad eastern views and a night beneath the mountain.",
+    highlights: ["Toaca summit", "Ocolașul Mare", "Sunrise ridge", "Mountain refuge"],
+    equipment: ["Trail shoes", "Rain layer", "Warm fleece", "20–30 L pack", "Headlamp", "Two litres of water"],
+    gallery: [
+      "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+  {
+    number: "08",
+    slug: "piatra-craiului",
+    name: "Piatra Craiului",
+    place: "Piatra Craiului",
+    days: "3 days",
+    date: "12–14 SEP",
+    level: "Challenging",
+    type: "TREK",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    distance: "38 km",
+    ascent: "+2,640 m",
+    description: "Walk the narrow backbone of Piatra Craiului above deep valleys and return through a spectacular limestone gorge.",
+    highlights: ["Exposed limestone ridge", "Zărnești Gorge", "Alpine camps", "Classic final descent"],
+    equipment: ["Approach boots", "Waterproof jacket", "Warm layer", "30–40 L pack", "Trekking poles", "Sun protection"],
+    gallery: [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
+      "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1600&q=88",
+    ],
+  },
+];
