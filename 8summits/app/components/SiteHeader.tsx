@@ -11,22 +11,14 @@ export function SiteHeader() {
   const { language, setLanguage } = useLanguage();
   const navigation = language === "en"
     ? [
-        ["ADVENTURES", "adventures"],
-        ["PHILOSOPHY", "philosophy"],
-        ["ROUTES", "routes"],
-        ["JOURNAL", "journal"],
-        ["GUIDES", "guides"],
-        ["FAQ", "faq"],
-        ["ABOUT", "about"],
+        ["WANT TO", "adventures"],
+        ["THE JOURNEY", "philosophy"],
+        ["FIELD NOTES", "journal"],
       ]
     : [
-        ["AVENTURI", "adventures"],
-        ["FILOSOFIE", "philosophy"],
-        ["TRASEE", "routes"],
-        ["JURNAL", "journal"],
-        ["GHIDURI", "guides"],
-        ["INTREBARI", "faq"],
-        ["DESPRE", "about"],
+        ["VREAU SA", "adventures"],
+        ["CALATORIA", "philosophy"],
+        ["NOTITE", "journal"],
       ];
 
   useEffect(() => {
@@ -52,7 +44,7 @@ export function SiteHeader() {
   return (
     <Box as="header" className="topbar">
       <Flex align="center" justify="space-between" h="76px">
-        <Link className="brand" href="/"><Box as="span" className="brand-mark" />8SUMMITS</Link>
+        <Link className="brand" href="/"><Box as="span" className="brand-mark" />ON THE RIDGE</Link>
         <Flex className="desktop-nav" as="nav" align="center">
           {navigation.map(([label, slug]) => (
             <Link href={`/#${slug}`} key={slug}>{label}</Link>
@@ -77,7 +69,7 @@ export function SiteHeader() {
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </Button>
-          <Link className="nav-cta" href="/#contact">{language === "ro" ? "PLANIFICĂ" : "PLAN A TRIP"}</Link>
+          <Link className="nav-cta" href="/#journal">{language === "ro" ? "CITESTE JURNALUL" : "READ THE JOURNAL"}</Link>
         </Flex>
       </Flex>
     </Box>

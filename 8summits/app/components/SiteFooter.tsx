@@ -6,9 +6,9 @@ export function SiteFooter() {
 
   return (
     <Box as="footer" className="footer">
-      <Text className="brand"><Box as="span" className="brand-mark" />8SUMMITS</Text>
-      <Text>ROMANIA / {language === "en" ? "CARPATHIAN MOUNTAINS" : "MUNTII CARPATI"}</Text>
-      <Flex className="footer-status" align="center"><Box as="span" />2026 {language === "en" ? "PROGRAMME OPEN" : "PROGRAM DESCHIS"}</Flex>
+      <Text className="brand"><Box as="span" className="brand-mark" />ON THE RIDGE</Text>
+      <Text>{language === "en" ? "ROMANIA / A JOURNEY INTO THE SELF" : "ROMANIA / UN DRUM CATRE SINE"}</Text>
+      <Flex className="footer-status" align="center"><Box as="span" />2026 / {language === "en" ? "OUTSIDE" : "IN AER LIBER"}</Flex>
     </Box>
   );
 }
