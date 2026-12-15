@@ -459,6 +459,385 @@ a {
   letter-spacing: .09em;
 }
 
+.ridge-details {
+  min-height: 118px;
+  margin: 0 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .07em;
+}
+
+.ridge-details > div {
+  gap: 12px;
+}
+
+.ridge-character {
+  margin-top: 13px;
+  color: var(--text);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.ridge-reflection {
+  margin-top: 8px;
+  color: var(--accent);
+  line-height: 1.45;
+}
+
+.ridge-filter {
+  margin-bottom: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-filter-button {
+  height: 34px;
+  min-width: 58px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.ridge-filter-button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--page);
+}
+
+.ridge-pagination {
+  margin-top: 18px;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.ridge-page-button {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.ridge-page-button:disabled {
+  opacity: .35;
+}
+
+.ridge-hero {
+  position: relative;
+  height: 620px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.ridge-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.72) contrast(.94);
+}
+
+.ridge-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,14,10,.02) 35%, rgba(8,14,10,.82) 100%);
+}
+
+.ridge-hero-content {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 38px;
+  color: #f1eee3;
+}
+
+.ridge-hero-content h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(64px, 8vw, 112px);
+  line-height: .86;
+  letter-spacing: -5px;
+}
+
+.ridge-type,
+.ridge-back {
+  gap: 8px;
+  color: #edf0e8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.ridge-overview {
+  grid-template-columns: 1.15fr .85fr;
+  gap: 70px;
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-map-section {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-map-heading {
+  margin-bottom: 28px;
+}
+
+.ridge-map-heading h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.ridge-map-scale {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+
+.ridge-map {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(170,191,114,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170,191,114,.035) 1px, transparent 1px),
+    var(--surface);
+  background-size: 40px 40px;
+}
+
+.ridge-map svg {
+  width: 100%;
+  height: calc(100% - 44px);
+}
+
+.map-contour {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  opacity: .72;
+}
+
+.map-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 10;
+}
+
+.map-point {
+  fill: var(--mustard);
+  stroke: var(--page);
+  stroke-width: 4;
+}
+
+.map-point-high {
+  fill: var(--accent-strong);
+}
+
+.map-label {
+  fill: var(--text);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ridge-map-caption {
+  height: 44px;
+  align-items: center;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+
+.ridge-summary {
+  max-width: 720px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -1.5px;
+}
+
+.climb-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  transition: background .2s ease, color .2s ease;
+}
+
+.climb-source-link:hover {
+  background: var(--accent);
+  color: var(--page);
+}
+
+.ridge-facts {
+  grid-template-columns: repeat(2, 1fr);
+  align-content: start;
+  border-top: 1px solid var(--line);
+}
+
+.ridge-facts > div {
+  min-height: 112px;
+  padding: 18px 12px 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-facts > div:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.ridge-facts > div:nth-child(even) {
+  padding-left: 18px;
+}
+
+.ridge-facts p,
+.ridge-challenges p,
+.ridge-approach p {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+.ridge-facts strong {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+}
+
+.ridge-detail-grid {
+  grid-template-columns: 1fr 1fr;
+  min-height: 360px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-character-block,
+.ridge-approach {
+  padding: 64px 48px;
+}
+
+.ridge-character-block {
+  border-right: 1px solid var(--line);
+}
+
+.ridge-character-block h2 {
+  max-width: 520px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(48px, 6vw, 74px);
+  line-height: .92;
+  letter-spacing: -3px;
+}
+
+.ridge-approach {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ridge-approach > p:last-child {
+  max-width: 540px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.ridge-challenges {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-challenges > div {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 24px;
+}
+
+.ridge-challenges > div > div {
+  min-height: 62px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ridge-challenges > div > div p {
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.ridge-challenges > div > div p:last-child {
+  color: var(--accent);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+}
+
+.ridge-note {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  color: var(--text) !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  letter-spacing: 0 !important;
+}
+
+.ridge-gallery {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  height: 440px;
+  padding: 90px 0;
+}
+
+.ridge-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.72) contrast(.94);
+}
+
+.related-ridges {
+  padding: 90px 0;
+}
+
+.ridge-back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
 .philosophy {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -637,16 +1016,20 @@ a {
   gap: 12px;
 }
 
+.guide-grid {
+  grid-template-columns: 1fr;
+}
+
 .guide-card {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 240px 1fr;
   min-height: 220px;
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
 .guide-image {
-  min-height: 220px;
+  height: 220px;
   overflow: hidden;
 }
 
@@ -1193,6 +1576,7 @@ a {
   }
 
   .journey-grid,
+  .guide-grid,
   .principles-grid,
   .journal-grid,
   .testimonial-grid,
@@ -1224,6 +1608,29 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .ridge-overview,
+  .ridge-detail-grid,
+  .ridge-challenges {
+    grid-template-columns: 1fr;
+  }
+
+  .ridge-overview {
+    gap: 48px;
+  }
+
+  .ridge-map {
+    height: 380px;
+  }
+
+  .ridge-character-block {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ridge-gallery {
+    height: 360px;
+  }
+
   .route-summary {
     max-width: 680px;
   }
@@ -1240,8 +1647,64 @@ a {
     position: relative;
   }
 
+  .desktop-nav {
+    display: none !important;
+  }
+
   .nav-cta {
     display: none;
+  }
+
+  .ridge-hero {
+    height: 480px;
+  }
+
+  .ridge-hero-content {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+  }
+
+  .ridge-hero-content h1 {
+    font-size: 54px;
+  }
+
+  .ridge-overview {
+    padding: 58px 0;
+  }
+
+  .ridge-map-section {
+    padding: 58px 0;
+  }
+
+  .ridge-map-heading h2 {
+    font-size: 46px;
+  }
+
+  .ridge-map-scale {
+    display: none;
+  }
+
+  .ridge-map {
+    height: 300px;
+  }
+
+  .ridge-character-block,
+  .ridge-approach {
+    padding: 48px 24px;
+  }
+
+  .ridge-character-block h2 {
+    font-size: 52px;
+  }
+
+  .ridge-challenges {
+    padding: 58px 0;
+  }
+
+  .ridge-gallery {
+    grid-template-columns: 1fr;
+    height: 520px;
   }
 
   .guide-grid,
@@ -1288,11 +1751,12 @@ a {
   }
 
   .hero {
-    min-height: 680px;
+    min-height: 780px;
   }
 
   .hero-copy {
     padding-top: 58px;
+    padding-bottom: 360px;
   }
 
   .hero-title {
@@ -1311,8 +1775,13 @@ a {
 
   .hero-slider {
     height: 270px;
-    width: 78%;
+    width: calc(100% - 40px);
+    right: 20px;
     bottom: 18px;
+  }
+
+  .hero-index {
+    bottom: 306px;
   }
 
   .section {

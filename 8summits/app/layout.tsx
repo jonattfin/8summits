@@ -17,8 +17,8 @@ const sans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "8Summits | Romanian Mountain Adventures",
-  description: "Small-group trekking and mountain biking journeys across the Romanian Carpathians.",
+  title: "On the Ridge | A Discovery of the Inner Self",
+  description: "Personal mountain journeys through Romanian ridges, observation and inner discovery.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

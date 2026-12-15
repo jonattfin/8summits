@@ -2,120 +2,86 @@
 
 import { Box, Button, Container, Flex, Grid, Heading, Image, Text } from "@chakra-ui/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bike, Mountain } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import { useLanguage } from "./providers";
 import { journalArticles } from "../lib/journal";
 
-const journeys = [
-  {
-    number: "01",
-    slug: "bucegi-traverse",
-    name: "The Bucegi Traverse",
-    place: "Bucegi Mountains",
-    days: "3 days",
-    date: "18–20 JUN",
-    level: "Moderate",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "02",
-    slug: "fagaras-ridge",
-    name: "Făgăraș Ridge",
-    place: "Southern Carpathians",
-    days: "5 days",
-    date: "02–06 JUL",
-    level: "Challenging",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "03",
-    slug: "apuseni-flow",
-    name: "Apuseni Flow",
-    place: "Apuseni Mountains",
-    days: "2 days",
-    date: "11–12 JUL",
-    level: "Intermediate",
-    type: "BIKE",
-    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "04",
-    slug: "retezat-crossing",
-    name: "Retezat Crossing",
-    place: "Retezat Mountains",
-    days: "4 days",
-    date: "24–27 JUL",
-    level: "Challenging",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "05",
-    slug: "rodna-wildlands",
-    name: "Rodna Wildlands",
-    place: "Rodna Mountains",
-    days: "4 days",
-    date: "08–11 AUG",
-    level: "Moderate",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "06",
-    slug: "maramures-trails",
-    name: "Maramureș Trails",
-    place: "Maramureș",
-    days: "3 days",
-    date: "15–17 AUG",
-    level: "Intermediate",
-    type: "BIKE",
-    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "07",
-    slug: "ceahlau-ascent",
-    name: "Ceahlău Ascent",
-    place: "Ceahlău Massif",
-    days: "2 days",
-    date: "29–30 AUG",
-    level: "Moderate",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1600&q=88",
-  },
-  {
-    number: "08",
-    slug: "piatra-craiului",
-    name: "Piatra Craiului",
-    place: "Piatra Craiului",
-    days: "3 days",
-    date: "12–14 SEP",
-    level: "Challenging",
-    type: "TREK",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
-  },
-];
+const ridges = [
+  ["netedu-buteanu","Netedu–Buteanu","Făgăraș","1A","Exposed alpine ridge","Classical Făgăraș line","Jun–Sep"],
+  ["albota","Albota","Făgăraș","1B","Rock ridge / alpine terrain","Steep, sustained edge","Jun–Sep"],
+  ["laita","Lăița","Făgăraș","1B","Alpine ridge","Northern grassy and rocky line","Jun–Sep"],
+  ["tunsului","Tunsului","Făgăraș","1B","Exposed ridge","Technical decisions","Jun–Sep"],
+  ["podragelului","Podrăgelului","Făgăraș","1A","Alpine ridge","Piscul Podrăgelului entry","Jun–Sep"],
+  ["vartoapele-arpasel","Vârtopel–Arpășel","Făgăraș","3A / 4A","High ridge traverse","East–west 3A / west–east 4A","Jun–Sep"],
+  ["zmeilor","Zmeilor","Făgăraș","Verify","Rock ridge","Characterful alpine terrain","Jun–Sep"],
+  ["balii","Bâlii","Făgăraș","1B","Mountain ridge","Piscul Bâlii / friable rock","Jun–Sep"],
+  ["buteanu-lespezi","Buteanu–Lespezi","Făgăraș","Verify","Ridge traverse","Two-summit continuity","Jun–Sep"],
+  ["turnul-paltinului","Turnul Paltinului","Făgăraș","1B","Sharp ridge / tower","Rocky ridge with downclimbing","Jun–Sep"],
+  ["padinei-popii","Padinei Popii","Piatra Craiului","Verify","Limestone ridge","Narrow mountain line","Jun–Oct"],
+  ["frumoasa","Frumoasă","Piatra Craiului","Verify","Limestone ridge","Long airy traverse","Jun–Oct"],
+  ["turnurilor","Turnurilor","Piatra Craiului","Verify","Ridge / towers","Tower movement","Jun–Oct"],
+  ["galbinele","Gălbinele","Piatra Craiului","Verify","Limestone ridge","Possible Coștila–Gălbenele confusion","Jun–Oct"],
+  ["rosie","Roșie","Piatra Craiului","Verify","Red limestone ridge","Committing limestone","Jun–Oct"],
+  ["coltii-gemenii","Colții Gemeni","Piatra Craiului","Săritoare","Technical ridge","Dynamic alpine style","Jun–Oct"],
+  ["padinei-inchise","Padinei Închise","Piatra Craiului","Verify","Narrow limestone line","Close, focused movement","Jun–Oct"],
+  ["bucsoiul","Bucșoiul","Bucegi","Verify","Rock ridge","Classic Bucegi line","May–Oct"],
+  ["morarului","Morarului","Bucegi","Verify","Sharp ridge","Technical limestone","May–Oct"],
+  ["balaurului","Balaurului","Bucegi","Verify","Mountain crest","Long crest line","May–Oct"],
+  ["costilei","Coștilei","Bucegi","Verify","Technical crest","Steep rock and grass","May–Oct"],
+  ["vaii-albe","Văii Albe","Bucegi","Verify","Limestone ridge","Alpine approach","May–Oct"],
+  ["malinului","Mălinului","Bucegi","Verify","Rocky ridge","Compact technical line","May–Oct"],
+  ["slaveiului","Slaveiului","Retezat","Verify","Rock and alpine ridge","Remote granite line","Jul–Sep"],
+  ["stanisoarei","Stânișoarei","Retezat","Verify","Alpine ridge","Weather-sensitive traverse","Jul–Sep"],
+  ["custura-bucurei","Custura Bucurei","Retezat","Verify","High rock traverse","Lake-basin approach","Jul–Sep"],
+  ["custura-papusii","Custura Păpușii","Retezat","Verify","Alpine crest","Long rock line","Jul–Sep"],
+  ["custura-retezatului","Custura Retezatului","Retezat","Verify","Main ridge traverse","Classic Retezat line","Jul–Sep"],
+  ["pietrosului","Pietrosul Rodnei","Rodnei","Verify","Rock ridge","Northern alpine line","Jun–Sep"],
+  ["rebrei","Rebrei","Rodnei","Verify","Mountain crest","Quiet ridge traverse","Jun–Sep"],
+  ["gargalaului","Gărgălăului","Rodnei","Verify","Rocky crest","Remote Rodnei terrain","Jun–Sep"],
+].map(([slug,name,place,grade,character,reflection,season], index) => ({
+  number: String(index + 1).padStart(2, "0"),
+  slug, name, place, grade, character, reflection, season,
+  distance: "Planning",
+  characterRo: character,
+  reflectionRo: reflection,
+  level: grade,
+  type: "TREK",
+  image: [
+    "https://images.unsplash.com/photo-1522163182402-834f871fd851",
+    "https://images.unsplash.com/photo-1516592673884-4a382d1124c2",
+    "https://images.unsplash.com/photo-1551632811-561732d1e306",
+    "https://images.unsplash.com/photo-1521336575822-6da63fb45455",
+    "https://images.unsplash.com/photo-1516592673884-4a382d1124c2",
+  ][index % 5] + "?auto=format&fit=crop&w=1600&q=88",
+}));
 
 const heroSlides = [
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=88",
-  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=88",
-  "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1800&q=88",
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=88",
-  "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1516592673884-4a382d1124c2?auto=format&fit=crop&w=1800&q=88",
   "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1800&q=88",
-  "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1526481280695-3c687fd643ed?auto=format&fit=crop&w=1800&q=88",
   "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1521336575822-6da63fb45455?auto=format&fit=crop&w=1800&q=88",
+  "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1800&q=88",
 ];
 
 export default function Home() {
   const [slide, setSlide] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [ridgePage, setRidgePage] = useState(1);
+  const [ridgeMassif, setRidgeMassif] = useState("All");
   const { language } = useLanguage();
   const ro = language === "ro";
+  const ridgePageSize = 8;
+  const ridgeFilters = ["All", "Făgăraș", "Piatra Craiului", "Bucegi", "Retezat", "Rodnei"];
+  const filteredRidges = ridgeMassif === "All"
+    ? ridges
+    : ridges.filter((ridge) => ridge.place === ridgeMassif);
+  const ridgePageCount = Math.ceil(filteredRidges.length / ridgePageSize);
+  const visibleRidges = filteredRidges.slice((ridgePage - 1) * ridgePageSize, ridgePage * ridgePageSize);
 
   const nextSlide = () => setSlide((current) => (current + 1) % heroSlides.length);
   const previousSlide = () => setSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
@@ -125,19 +91,6 @@ export default function Home() {
     return () => window.clearInterval(interval);
   }, []);
 
-  const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = ro ? "Cerere de informații 8Summits" : "8Summits trip enquiry";
-    const message = [
-      `${ro ? "Preferinta" : "Preference"}: ${data.get("activity")}`,
-      `${ro ? "Persoane" : "People"}: ${data.get("people")}`,
-      `${ro ? "Date preferate" : "Preferred dates"}: ${data.get("dates")}`,
-      `${ro ? "Mesaj" : "Message"}: ${data.get("message")}`,
-    ].join("\n");
-    window.location.href = `mailto:hello@8summits.ro?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-  };
-
   return (
     <Box className="site-shell">
       <Container className="main-container" maxW="1480px" px={{ base: 5, md: 8 }}>
@@ -146,21 +99,21 @@ export default function Home() {
         <Box as="main">
           <Flex className="hero" id="about" align="center" position="relative">
             <Box className="hero-copy">
-              <Text className="eyebrow">{ro ? "ROMANIA / CALATORII GHIDATE IN MUNTI" : "ROMANIA / GUIDED MOUNTAIN JOURNEYS"}</Text>
+              <Text className="eyebrow">{ro ? "ROMANIA / UN JURNAL PE CREASTA" : "ROMANIA / A JOURNAL ON THE RIDGE"}</Text>
               <Heading as="h1" className="hero-title">
-                {ro ? "Depaseste limitele." : "Move beyond."}<br />
-                <Text as="span">{ro ? "Descopera in tine." : "Discover within."}</Text>
+                {ro ? "Pe creastă." : "On the ridge."}<br />
+                <Text as="span">{ro ? "Mai aproape de tine." : "Closer to myself."}</Text>
               </Heading>
               <Text className="hero-description">
                 {ro
-                  ? "Drumeții și mountain biking în grupuri mici în Carpații Românești — construite pentru provocare, conexiune și autocunoaștere."
-                  : "Small-group trekking and mountain biking in the Romanian Carpathians—built around challenge, connection and self-discovery."}
+                  ? "O călătorie personală prin crestele României — despre mișcare, atenție și descoperirea rezilienței din mine."
+                  : "A personal journey across the ridges of Romania—about movement, attention and discovering the resilience within."}
               </Text>
               <Flex className="hero-actions" align="center" wrap="wrap">
                 <a className="primary-button" href="#adventures">
-                  {ro ? "EXPLOREAZĂ CALATORIILE" : "EXPLORE JOURNEYS"} <ArrowUpRight size={16} />
+                  {ro ? "VEZI CRESTELE" : "EXPLORE THE RIDGES"} <ArrowUpRight size={16} />
                 </a>
-                <Text className="group-limit"><Box as="span" />{ro ? "MAXIM 8 PERSOANE" : "MAX 8 PEOPLE"}</Text>
+                <Text className="group-limit"><Box as="span" />{ro ? "TRASEE / JURNAL / REFLECTIE" : "TRIPS / JOURNAL / REFLECTION"}</Text>
               </Flex>
             </Box>
 
@@ -198,75 +151,122 @@ export default function Home() {
             </Box>
 
             <Box className="hero-index">
-              <Text>45.6002° N</Text>
-              <Text>25.3104° E</Text>
+              <Text>ROMANIA</Text>
+              <Text>FIELD JOURNAL</Text>
             </Box>
           </Flex>
 
           <Box as="section" className="section" id="adventures">
             <Flex className="section-heading" justify="space-between" align="end">
               <Box>
-                <Text className="section-kicker">01 / {ro ? "AVENTURI" : "ADVENTURES"}</Text>
-                <Heading as="h2">{ro ? "Alege traseul" : "Choose your route"}</Heading>
+                <Text className="section-kicker">01 / {ro ? "VREAU SĂ" : "WANT TO"}</Text>
+                <Heading as="h2">{ro ? "Muchiile pe care vreau să le parcurg" : "The alpine ridges I want to cross"}</Heading>
               </Box>
-              <Text className="section-note">2026 / {ro ? "PLECARI IN GRUPURI MICI" : "SMALL GROUP DEPARTURES"}</Text>
+              <Text className="section-note">ROMANIA / {ro ? "ALPINISM CLASIC" : "CLASSIC ALPINISM"}</Text>
+            </Flex>
+
+            <Flex className="ridge-filter" wrap="wrap" gap="8px">
+              {ridgeFilters.map((filter) => (
+                <Button
+                  key={filter}
+                  className={`ridge-filter-button ${ridgeMassif === filter ? "active" : ""}`}
+                  onClick={() => {
+                    setRidgeMassif(filter);
+                    setRidgePage(1);
+                  }}
+                >
+                  {filter === "All" ? (ro ? "TOATE" : "ALL") : filter}
+                </Button>
+              ))}
             </Flex>
 
             <Grid className="journey-grid">
-              {journeys.map((journey) => (
-                <Link className="journey-card" href={`/routes/${journey.slug}`} key={journey.number}>
+              {visibleRidges.map((journey) => (
+                <Link className="journey-card" href={`/ridges/${journey.slug}`} key={journey.number}>
                   <Box className="journey-image">
-                    <Image src={journey.image} alt={`${journey.name} in Romania`} />
+                    <Image src={journey.image} alt={`${journey.name} in the mountains`} />
                     <Flex className="journey-type" align="center">
-                      {journey.type === "TREK" ? <Mountain size={14} /> : <Bike size={14} />}
-                      {journey.type === "BIKE" ? "BIKE" : (ro ? "DRUMETIE" : "TREK")}
+                      <Mountain size={14} />
+                      {ro ? "CREASTĂ" : "RIDGE"}
                     </Flex>
-                    <Text className="journey-date">{journey.date}</Text>
                     <Text className="journey-number">{journey.number}</Text>
                   </Box>
                   <Box className="journey-meta">
                     <Box>
                       <Heading as="h3">{journey.name}</Heading>
-                      <Text>{journey.place} · {journey.days}</Text>
+                      <Text>{journey.place} · {journey.grade}</Text>
                     </Box>
                     <ArrowUpRight size={18} />
                   </Box>
+                  <Box className="ridge-details">
+                    <Flex justify="space-between">
+                      <Text>{ro ? "DISTANȚĂ" : "DISTANCE"} / {journey.distance}</Text>
+                      <Text>{ro ? "SEZON" : "SEASON"} / {journey.season}</Text>
+                    </Flex>
+                    <Text className="ridge-character">{ro ? journey.characterRo : journey.character}</Text>
+                    <Text className="ridge-reflection">
+                      {ro ? "LINIA INTERIOARĂ" : "INNER LINE"} / {ro ? journey.reflectionRo : journey.reflection}
+                    </Text>
+                  </Box>
                   <Flex className="journey-details">
-                    <Text>{ro ? "NIVEL" : "LEVEL"} / {ro && journey.level === "Moderate" ? "Mediu" : ro && journey.level === "Challenging" ? "Dificil" : ro && journey.level === "Intermediate" ? "Intermediar" : journey.level}</Text>
-                    <Text>{ro ? "GRUP" : "GROUP"} / 8</Text>
+                    <Text>{ro ? "ALTITUDINE / TIP" : "ALTITUDE / TYPE"} / {journey.level}</Text>
+                    <Text>{ro ? "LISTA" : "LIST"} / {journey.number}</Text>
                   </Flex>
                 </Link>
               ))}
             </Grid>
+            {ridgePageCount > 1 && (
+              <Flex className="ridge-pagination" justify="space-between" align="center">
+                <Button
+                  className="ridge-page-button"
+                  aria-label={ro ? "Pagina precedentă" : "Previous page"}
+                  disabled={ridgePage === 1}
+                  onClick={() => setRidgePage((page) => Math.max(1, page - 1))}
+                >
+                  <ArrowLeft size={15} />
+                </Button>
+                <Text>
+                  {String(ridgePage).padStart(2, "0")} / {String(ridgePageCount).padStart(2, "0")}
+                </Text>
+                <Button
+                  className="ridge-page-button"
+                  aria-label={ro ? "Pagina următoare" : "Next page"}
+                  disabled={ridgePage === ridgePageCount}
+                  onClick={() => setRidgePage((page) => Math.min(ridgePageCount, page + 1))}
+                >
+                  <ArrowRight size={15} />
+                </Button>
+              </Flex>
+            )}
           </Box>
 
           <Box as="section" className="philosophy" id="philosophy">
             <Box className="philosophy-visual">
               <Image
-                src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1500&q=88"
-                alt="Hikers walking through a Romanian mountain landscape"
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1500&q=88"
+                alt="A quiet mountain landscape"
               />
-              <Text className="photo-caption">CROSSING THE RIDGE / ROMANIA</Text>
+              <Text className="photo-caption">THE JOURNEY / ROMANIA</Text>
             </Box>
             <Flex className="philosophy-copy" align="center">
               <Box>
-                <Text className="section-kicker">02 / {ro ? "IDEEA NOASTRA" : "OUR IDEA"}</Text>
+                <Text className="section-kicker">02 / {ro ? "IDEEA" : "THE IDEA"}</Text>
                 <Heading as="h2">
-                  {ro ? "Al optulea varf" : "The eighth summit"}<br />
-                  <Text as="span">{ro ? "esti tu." : "is you."}</Text>
+                  {ro ? "Pe creastă," : "On the ridge,"}<br />
+                  <Text as="span">{ro ? "lucrurile devin clare." : "things become clear."}</Text>
                 </Heading>
                 <Text className="philosophy-text">
                   {ro
-                    ? "Muntele nu este niciodată doar un vârf de cucerit. Este un loc în care ascultăm, ne adaptăm și depășim limitele care deschid noi posibilități."
-                    : "A mountain is never only a summit to reach. It is a place to listen, adapt and meet the limits that reveal new possibilities."}
+                    ? "Fiecare creastă este o conversație: cu vremea, cu oboseala, cu locul și cu propria mea atenție."
+                    : "Every ridge is a conversation: with the weather, with fatigue, with the land and with my own attention."}
                 </Text>
                 <Text className="philosophy-text">
                   {ro
-                    ? "Inspirate de filosofia outward bound, fiecare călătorie combină ghidarea experimentată, provocarea reală și timpul pentru reflecție."
-                    : "Inspired by the outward bound philosophy, every journey combines experienced guidance, real challenge and time for reflection."}
+                    ? "Nu caut răspunsuri definitive. Documentez traseele, deciziile și schimbările care apar în timp."
+                    : "I am not searching for fixed answers. I document the routes, decisions and changes that unfold in time."}
                 </Text>
-                <a className="outline-button" href="#routes">
-                  {ro ? "DESCOPERĂ ABORDAREA" : "READ OUR APPROACH"} <ArrowUpRight size={16} />
+                <a className="outline-button" href="#guides">
+                  {ro ? "DESPRE JURNAL" : "ABOUT THE JOURNAL"} <ArrowUpRight size={16} />
                 </a>
               </Box>
             </Flex>
@@ -275,22 +275,22 @@ export default function Home() {
           <Box as="section" className="section routes" id="routes">
             <Flex className="section-heading" justify="space-between" align="end">
               <Box>
-                <Text className="section-kicker">03 / {ro ? "CALATORIA" : "THE JOURNEY"}</Text>
-                <Heading as="h2">{ro ? "Construit pentru conexiune" : "Built for connection"}</Heading>
+                <Text className="section-kicker">03 / {ro ? "MODUL DE A DESCOPERI" : "HOW I DISCOVER"}</Text>
+                <Heading as="h2">{ro ? "Observă. Ascultă. Rămâne." : "Notice. Listen. Stay."}</Heading>
               </Box>
-              <Text className="section-note">OUTWARD / INWARD</Text>
+              <Text className="section-note">OBSERVE / LISTEN / REMAIN</Text>
             </Flex>
             <Grid className="principles-grid">
               {[
                 ro
-                  ? ["01", "Fără aglomeratie", "Niciodată mai mult de opt persoane. Fiecare traseu rămâne personal, concentrat și adaptabil."]
-                  : ["01", "No crowding", "Never more than eight people. Every route stays personal, focused and adaptable."],
+                  ? ["01", "Observă", "Vremea, terenul și propriul ritm devin prima parte a călătoriei."]
+                  : ["01", "Notice", "Weather, terrain and my own rhythm become the first part of the journey."],
                 ro
-                  ? ["02", "Ghidaj real", "Conducere montană certificată, ritm atent și cunoștințe locale profunde."]
-                  : ["02", "Real guidance", "Qualified mountain leadership, thoughtful pacing and deep local knowledge."],
+                  ? ["02", "Ascultă", "Corpul și muntele arată adesea direcția înainte ca mintea să o formuleze."]
+                  : ["02", "Listen", "The body and the mountain often show the direction before the mind can name it."],
                 ro
-                  ? ["03", "Schimbare durabilă", "Provocarea creează spațiu pentru încredere, modestie și un scop mai clar."]
-                  : ["03", "Lasting change", "Challenge creates space for confidence, humility and a clearer sense of purpose."],
+                  ? ["03", "Rămâne", "Jurnalul păstrează ceea ce apare pe traseu și continuă să se clarifice după coborâre."]
+                  : ["03", "Stay", "The journal keeps what emerges on the route and allows it to settle after the descent."],
               ].map(([number, title, text]) => (
                 <Box className="principle" key={number}>
                   <Text className="principle-number">{number}</Text>
@@ -305,24 +305,18 @@ export default function Home() {
           <Box as="section" className="section guide-section" id="guides">
             <Flex className="section-heading" justify="space-between" align="end">
               <Box>
-                <Text className="section-kicker">05 / {ro ? "ECHIPA" : "YOUR GUIDES"}</Text>
-                <Heading as="h2">{ro ? "Conduși de localnici" : "Led by people who know"}</Heading>
+                <Text className="section-kicker">04 / {ro ? "DESPRE" : "ABOUT"}</Text>
+                <Heading as="h2">{ro ? "Din teren, nu din teorie" : "From the field, not theory"}</Heading>
               </Box>
-              <Text className="section-note">{ro ? "SIGURANȚĂ / LOCAL / EXPERIENȚĂ" : "SAFETY / LOCAL / EXPERIENCED"}</Text>
+              <Text className="section-note">GUIDANCE / EXPERIENCE / DOCUMENTATION</Text>
             </Flex>
             <Grid className="guide-grid">
               {[
                 {
-                  name: "Andrei Catalin",
-                  role: ro ? "Șef ghid montan" : "Lead mountain guide",
-                  text: ro ? "Certificat în salvare montană, navigație și echipe mici în toate anotimpurile." : "Certified in mountain rescue, navigation and small-team leadership across all seasons.",
-                  image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=88",
-                },
-                {
-                  name: "Elena Radu",
-                  role: ro ? "Ghid mountain bike" : "Mountain bike guide",
-                  text: ro ? "Specializată în tehnică de trail, antrenament de rezistență și tururi locale în pădure." : "Specialist in trail technique, endurance riding and local forest routes.",
-                  image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=88",
+                  name: ro ? "Ghid montan" : "Mountain guide",
+                  role: ro ? "Jurnal personal" : "Personal journal",
+                  text: ro ? "Notele, traseele și lecțiile acumulate în munți — documentate pentru a păstra nu doar locul, ci și felul în care am ajuns acolo." : "Notes, routes and lessons accumulated in the mountains—documented to preserve not only the place, but how I got there.",
+                  image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=88",
                 },
               ].map((guide) => (
                 <Box className="guide-card" key={guide.name}>
@@ -332,75 +326,6 @@ export default function Home() {
                     <Heading as="h3">{guide.name}</Heading>
                     <Text>{guide.text}</Text>
                   </Box>
-                </Box>
-              ))}
-            </Grid>
-          </Box>
-
-          <Box as="section" className="section trip-includes" id="preparation">
-            <Flex className="section-heading" justify="space-between" align="end">
-              <Box>
-                <Text className="section-kicker">06 / {ro ? "ÎNAINTE DE PLECARE" : "TRIP PREPARATION"}</Text>
-                <Heading as="h2">{ro ? "Tot ce trebuie să știi" : "Everything you need to know"}</Heading>
-              </Box>
-            </Flex>
-            <Grid className="includes-grid">
-              <Box className="include-card">
-                <Text className="section-kicker">{ro ? "INCLUS" : "INCLUDED"}</Text>
-                {[
-                  ro ? "Ghid certificat și asistență locală" : "Certified guide and local support",
-                  ro ? "Planificarea traseului și briefing" : "Route planning and trip briefing",
-                  ro ? "Cazare și mese conform itinerariului" : "Accommodation and meals shown in the itinerary",
-                  ro ? "Transferuri montane incluse" : "Included mountain transfers",
-                ].map((item) => <Text className="check-item" key={item}>{item}</Text>)}
-              </Box>
-              <Box className="include-card">
-                <Text className="section-kicker">{ro ? "NEINCLUS" : "NOT INCLUDED"}</Text>
-                {[
-                  ro ? "Transport internațional" : "International travel",
-                  ro ? "Asigurare personală" : "Personal insurance",
-                  ro ? "Echipament personal" : "Personal equipment",
-                  ro ? "Cheltuieli extra și băuturi" : "Extra purchases and drinks",
-                ].map((item) => <Text className="check-item excluded" key={item}>{item}</Text>)}
-              </Box>
-              <Box className="include-card packing-card">
-                <Text className="section-kicker">{ro ? "LISTA ESENȚIALĂ" : "PACKING ESSENTIALS"}</Text>
-                {[
-                  ro ? "Strat impermeabil" : "Waterproof outer layer",
-                  ro ? "Încălțăminte montană" : "Mountain footwear",
-                  ro ? "Rucsac de 30–40 L" : "30–40 L backpack",
-                  ro ? "Crucea telefon mobil" : "Mobile phone and charger",
-                ].map((item) => <Text className="check-item" key={item}>{item}</Text>)}
-              </Box>
-            </Grid>
-          </Box>
-
-          <Box as="section" className="section testimonials" id="testimonials">
-            <Flex className="section-heading" justify="space-between" align="end">
-              <Box>
-                <Text className="section-kicker">07 / {ro ? "PĂRERI" : "TRAVELLER NOTES"}</Text>
-                <Heading as="h2">{ro ? "Povești din trasee" : "Stories brought home"}</Heading>
-              </Box>
-            </Flex>
-            <Grid className="testimonial-grid">
-              {(ro
-                ? [
-                    ["Ritmul a fost provocator, dar niciodată grăbit. În fiecare zi am avut timp pentru peisaj și pentru fiecare membru.", "Maya & Tom", "Creasta Făgăraș"],
-                    ["Traseul prin pădure a fost minunat. Suficient de tehnic pentru concentrare și suficient de relaxat pentru bucurie.", "Daniel", "Apuseni Flow"],
-                    ["Ghidaj clar, cunoștințe locale și o echipă primitoare. Punctul culminant a fost mai mult decât vârful.", "Ana", "Piatra Craiului"],
-                  ]
-                : [
-                    ["The pace felt challenging but never rushed. Every day had space for the landscape and for each person in the group.", "Maya & Tom", "Făgăraș Ridge"],
-                    ["The forest route was beautifully planned, technical enough to stay focused and relaxed enough to enjoy the ride.", "Daniel", "Apuseni Flow"],
-                    ["Clear guidance, honest local knowledge and a genuinely welcoming team. The highlight was much more than the summit.", "Ana", "Piatra Craiului"],
-                  ]
-              ).map(([quote, name, route]) => (
-                <Box className="testimonial-card" key={name}>
-                  <Text className="testimonial-quote">“{quote}”</Text>
-                  <Flex justify="space-between" align="end">
-                    <Text className="testimonial-name">{name}</Text>
-                    <Text className="testimonial-route">{route}</Text>
-                  </Flex>
                 </Box>
               ))}
             </Grid>
@@ -434,125 +359,6 @@ export default function Home() {
             </Grid>
           </Box>
 
-          <Box as="section" className="section faq-section" id="faq">
-            <Flex className="section-heading" justify="space-between" align="end">
-              <Box>
-                <Text className="section-kicker">08 / FAQ</Text>
-                <Heading as="h2">{ro ? "Întrebări frecvente" : "Good to know"}</Heading>
-              </Box>
-            </Flex>
-            <Box className="faq-list">
-              {[
-                [
-                  ro ? "Ce nivel de pregătire fizică este necesar?" : "What level of fitness do I need?",
-                  ro ? "Alege traseul după descrierea de dificultate și pregătește-te cu 6–8 săptămâni de activitate constantă. Pentru orice neclaritate, echipa noastră poate recomanda o variantă potrivită." : "Choose a route by its difficulty level and prepare with 6–8 weeks of consistent activity. We can recommend the right option if you are unsure.",
-                ],
-                [
-                  ro ? "Cum se adaptează traseul pentru vreme?" : "How do you handle weather changes?",
-                  ro ? "Ghidul verifică prognoza și condițiile locale înainte și în timpul călătoriei. Pot modifica itinerariul, ritmul sau rutele alternative pentru siguranță." : "The guide checks forecasts and local conditions before and during the trip. Routes, pacing or alternatives may change to keep the group safe.",
-                ],
-                [
-                  ro ? "Ce se întâmplă în caz de anulare?" : "What is the cancellation policy?",
-                  ro ? "Termenii exacti sunt confirmați înainte de rezervare. Recomandăm o asigurare personală pentru anulări, boli și urgențe medicale." : "Exact terms are confirmed before booking. We recommend personal insurance for cancellation, illness and medical emergencies.",
-                ],
-                [
-                  ro ? "Pot veni singur?" : "Can I join alone?",
-                  ro ? "Da. Majoritatea călătoriilor sunt concepute pentru persoane individuale și grupuri mici, iar ritmul favorizează conexiunea naturală." : "Yes. Most trips welcome solo travellers and small groups, with a pace that encourages natural connection.",
-                ],
-                [
-                  ro ? "Pot închiria echipamentul?" : "Can I rent equipment?",
-                  ro ? "Pentru traseele cu bicicleta, posibilitatea de închiriere se confirmă în momentul rezervării în funcție de dimensiune și disponibilitate." : "For bike journeys, rental availability and frame size are confirmed when you book.",
-                ],
-              ].map(([question, answer], index) => (
-                <Box className={`faq-item ${openFaq === index ? "open" : ""}`} key={question}>
-                  <button
-                    className="faq-question"
-                    type="button"
-                    aria-expanded={openFaq === index}
-                    onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
-                  >
-                    <Text>{question}</Text>
-                    <Text className="faq-toggle">{openFaq === index ? "−" : "+"}</Text>
-                  </button>
-                  {openFaq === index && <Text className="faq-answer">{answer}</Text>}
-                </Box>
-              ))}
-            </Box>
-          </Box>
-
-          <Box as="section" className="section sustainability" id="responsibility">
-            <Grid className="responsibility-grid">
-              <Box>
-                <Text className="section-kicker">09 / {ro ? "RESPONSABILITATE" : "LEAVE IT BETTER"}</Text>
-                <Heading as="h2">{ro ? "Mergem cu grijă" : "Travel with care"}</Heading>
-              </Box>
-              <Box className="responsibility-copy">
-                <Text>
-                  {ro
-                    ? "Lucrăm cu ghizi, ferme, pensiuni și comunități locale. Grupurile mici, traseele respectuoase și lipsa deșeurilor protejează locurile pe care le vizităm."
-                    : "We work with local guides, farms, guesthouses and communities. Small groups, respectful routes and low-waste practices protect the places we visit."}
-                </Text>
-                <Grid className="responsibility-values">
-                  <Text>{ro ? "Echipă și furnizori locali" : "Local team and suppliers"}</Text>
-                  <Text>{ro ? "Nu lăsăm urme" : "Leave no trace"}</Text>
-                  <Text>{ro ? "Energie și apă responsabile" : "Low-impact resources"}</Text>
-                  <Text>{ro ? "Sprijin pentru comunități" : "Community support"}</Text>
-                </Grid>
-              </Box>
-            </Grid>
-          </Box>
-
-          <Box as="section" className="section booking" id="booking">
-            <Grid className="booking-grid">
-              <Box>
-                <Text className="section-kicker">10 / {ro ? "REZERVARE" : "TRIP ENQUIRY"}</Text>
-                <Heading as="h2">{ro ? "Începe propria călătorie" : "Start planning your journey"}</Heading>
-                <Text className="booking-intro">
-                  {ro
-                    ? "Spune-ne ce te atrage și când ai în vedere să pleci. Revenim cu trasee, disponibilitate și următorii pași."
-                    : "Tell us what interests you and when you would like to travel. We will reply with route options, availability and next steps."}
-                </Text>
-              </Box>
-              <form className="booking-form" onSubmit={submitEnquiry}>
-                <label>
-                  {ro ? "Preferință" : "Preference"}
-                  <select name="activity" defaultValue="">
-                    <option value="" disabled>{ro ? "Alege o activitate" : "Choose an activity"}</option>
-                    <option value="Trekking">{ro ? "Drumeție" : "Trekking"}</option>
-                    <option value="Mountain biking">{ro ? "Mountain bike" : "Mountain biking"}</option>
-                    <option value="Unsure">{ro ? "Încă nu sunt sigur" : "Not sure yet"}</option>
-                  </select>
-                </label>
-                <label>
-                  {ro ? "Număr de persoane" : "Number of people"}
-                  <select name="people" defaultValue="1">
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map((count) => <option value={count} key={count}>{count}</option>)}
-                  </select>
-                </label>
-                <label>
-                  {ro ? "Date preferate" : "Preferred dates"}
-                  <input name="dates" type="text" placeholder={ro ? "Ex. 15–20 august" : "e.g. 15–20 August"} />
-                </label>
-                <label>
-                  {ro ? "Mesaj" : "Message"}
-                  <textarea name="message" rows={4} placeholder={ro ? "Experiență, obiective, nevoi..." : "Experience, goals, requirements..."} />
-                </label>
-                <button className="primary-button" type="submit">
-                  {ro ? "TRIMITE CEREREA" : "SEND ENQUIRY"} <ArrowUpRight size={16} />
-                </button>
-              </form>
-            </Grid>
-          </Box>
-
-          <Box as="section" className="cta" id="contact">
-            <Box>
-              <Text className="section-kicker">{ro ? "GATA PENTRU URMATOAREA CREASTA?" : "READY FOR THE NEXT RIDGELINE?"}</Text>
-              <Heading as="h2">{ro ? "Începe o conversație." : "Start a conversation."}</Heading>
-            </Box>
-            <a className="primary-button" href="mailto:hello@8summits.ro">
-              {ro ? "PLANIFICĂ O AVENTURĂ" : "PLAN AN ADVENTURE"} <ArrowUpRight size={16} />
-            </a>
-          </Box>
         </Box>
 
         <SiteFooter />

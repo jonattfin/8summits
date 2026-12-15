@@ -26,7 +26,7 @@ export const journalArticles: JournalArticle[] = [
       en: "Layered clothing, steady pacing and good decisions: the essentials for a day in the mountains.",
       ro: "Îmbrăcăminte în straturi, ritm constant și decizii bune: elementele esențiale pentru o zi în altitudine.",
     },
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=88",
     readTime: { en: "5 min read", ro: "5 min de citit" },
     intro: {
       en: "A long ridge rewards preparation that feels almost invisible once the walking begins. Comfort, balance and simple decisions matter more than carrying everything possible.",
@@ -68,7 +68,7 @@ export const journalArticles: JournalArticle[] = [
       en: "Before the light reaches the summits, cold air and silence change the rhythm of the whole group.",
       ro: "Înainte ca lumina să atingă culmile, tăcerea și aerul rece schimbă ritmul întregului grup.",
     },
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",
+    image: "https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=1600&q=88",
     readTime: { en: "4 min read", ro: "4 min de citit" },
     intro: {
       en: "At first light, the Făgăraș Ridge is less a destination than a changing line of shadow, stone and wind. The first hour asks for quiet attention.",
@@ -110,7 +110,7 @@ export const journalArticles: JournalArticle[] = [
       en: "Forest lines offer changing terrain, natural shelter and a closer connection to the landscape.",
       ro: "Traseele prin pădure oferă variație, protecție și o conexiune mai aproape cu natura.",
     },
-    image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=88",
+    image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1600&q=88",
     readTime: { en: "6 min read", ro: "6 min de citit" },
     intro: {
       en: "A forest trail is not simply a softer alternative to an open ridge. It creates a different kind of mountain ride, full of rhythm, shade and technical choices.",
